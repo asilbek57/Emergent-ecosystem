@@ -1,0 +1,10 @@
+GRID_WIDTH = 120
+GRID_HEIGHT = 67
+CELL_SIZE = 16
+WINDOW_WIDTH = GRID_WIDTH * CELL_SIZE
+WINDOW_HEIGHT = GRID_HEIGHT * CELL_SIZE
+FPS = 10
+STEP = 0.4        # distance moved per tick, per speed point
+WANDER = 0.25     # random wobble of the heading per tick (radians)
+MAX_TURN = 0.35   # fastest a cell can turn toward a target
+DEPOSIT = 1.0     # trail left behind each tick
