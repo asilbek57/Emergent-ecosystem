@@ -1,15 +1,12 @@
-import random
-import math
 import pygame
 import numpy as np
-from settings import WINDOW_WIDTH, WINDOW_HEIGHT
+from settings import WINDOW_WIDTH, WINDOW_HEIGHT, FOOD_SIZE
 def food_drawing(screen, food, cell_size):
-    food_size = 8 
-    offset = (cell_size - food_size) // 2
+    offset = (cell_size - FOOD_SIZE) // 2
     for fx, fy in food:
         pixel_x = fx * cell_size + offset
         pixel_y = fy * cell_size + offset
-        pygame.draw.rect(screen, (242, 172, 232), (pixel_x, pixel_y, food_size, food_size))
+        pygame.draw.rect(screen, (242, 172, 232), (pixel_x, pixel_y, FOOD_SIZE, FOOD_SIZE))
 
 def trail_drawing(screen, trail):
         #brightness clipped to 0-1 range

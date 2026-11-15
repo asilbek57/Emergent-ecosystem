@@ -9,7 +9,7 @@ class World:
         self.cells = []
         self.food = []
         self.trail = np.zeros((width, height), dtype=np.float32)
-
+        self.hotspots = [(random.randint(10, width - 10), random.randint(10, height - 10)) for _ in range(4)]
     def update_trail(self, decay=0.98, spread=0.2):
         neighbors = (np.roll(self.trail, 1, 0) + np.roll(self.trail, -1, 0) +
                     np.roll(self.trail, 1, 1) + np.roll(self.trail, -1, 1)) / 4
@@ -39,8 +39,9 @@ class World:
 
 
     def spawn_food(self):
-        fx = random.randint(0, self.width - 1)
-        fy = random.randint(0, self.height - 1)
+        hx, hy = random.choice(self.hotspots)
+        fx = max(0, min(self.width - 1, int(random.gauss(hx, 4))))
+        fy = max(0, min(self.height - 1, int(random.gauss(hy, 4))))
         self.food.append((fx, fy))
 
     def handle_eating(self):

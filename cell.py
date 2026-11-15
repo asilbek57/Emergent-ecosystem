@@ -5,7 +5,7 @@ from settings import *
 from genome import Genome
 class Cell:
     def __init__(self, x, y, energy, age=0, is_alive=True):
-        if not isinstance(energy, int) or not isinstance(age, int) or not isinstance(is_alive, bool) or not isinstance(x, int) or not isinstance(y, int):
+        if not isinstance(age, int) or not isinstance(is_alive, bool) or not isinstance(x, int) or not isinstance(y, int):
             raise ValueError("Invalid inputs for the Cell attributes")
         self.x = x
         self.y = y
@@ -49,6 +49,34 @@ class Cell:
             self.heading = -self.heading
             self.y = max(0.0, min(GRID_HEIGHT - 1.0, self.y))
 
+    def sense(self, trail, offset): #offset is angle
+        a = self.heading + offset
+        sx = int(self.x + math.cos(a) * SENSOR_DIST)
+        sy = int(self.y + math.sin(a) * SENSOR_DIST)
+        if 0 <sx < GRID_WIDTH and 0 < sy < GRID_HEIGHT:
+            return trail[sx, sy]
+        return 0.0 # meaning nothing there
+
+    def follow_trail(self, trail):
+        f = self.sense(trail, 0)
+        fl = self.sense(trail, -SENSOR_ANGLE)
+        fr = self.sense(trail, SENSOR_ANGLE)
+
+        if f > fl and f > fr:
+            return #keeps going straight
+        elif f < fl and f < fr:
+            if fl > fr:
+                self.heading -= ROTATION_ANGLE
+            elif fr > fl:
+                self.heading += ROTATION_ANGLE
+            else:
+                self.heading += random.choice([-ROTATION_ANGLE, ROTATION_ANGLE])
+        elif fl > fr:
+            self.heading -= ROTATION_ANGLE
+        elif fr > fl:
+            self.heading += ROTATION_ANGLE
+        
+
     def act(self, food_list, trail):
         if not self.is_alive:
             return
@@ -56,13 +84,15 @@ class Cell:
         target = self.nearest_food(food_list)
         if target:
             self.steer_toward(math.atan2(target[1] + 0.5 - self.y, target[0] + 0.5 - self.x))
+        else:
+            self.follow_trail(trail)
         self.move_forward()
         trail[self.gx, self.gy] += DEPOSIT
 
     def update(self):
         if self.is_alive:
             self.age += 1
-            self.energy -= 1
+            self.energy -= 0.5
             if self.energy <= 0:
                 self.is_alive = False
             elif self.age > 1000:

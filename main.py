@@ -2,13 +2,11 @@ import pygame
 import sys
 
 from settings import *
-from cell import Cell
 from world import World
 from rendering import food_drawing, trail_drawing
 
 def run_game():
     pygame.init()
-    
     world = World(GRID_WIDTH, GRID_HEIGHT)
     screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
     pygame.display.set_caption("Emergent Ecosystem")
@@ -16,9 +14,11 @@ def run_game():
     tick_count = 0
     clock = pygame.time.Clock()
 
-    world.random_population(300)
+    world.random_population(POPULATION)
     running = True
-    
+    if tick_count % 50 == 0 and world.cells:
+        print(max(c.x for c in world.cells), max(c.y for c in world.cells),
+            min(c.x for c in world.cells), min(c.y for c in world.cells))
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -43,6 +43,7 @@ def run_game():
 
         pygame.display.flip()
         clock.tick(FPS)
+        clock.get_fps()
 
     pygame.quit()
     sys.exit()
