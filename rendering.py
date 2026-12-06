@@ -17,9 +17,9 @@ def trail_drawing(screen, trail):
         #cyan - [120, 180, 255]
         #bright green - [53, 222, 98]
         #pink - [217, 91, 240]
-        red = 217
-        green = 91
-        blue = 240
+        red = 3
+        green = 158
+        blue = 255
         #[...] is short for [:,:,:], all dimensions
         rgb[..., 0] = (v * red).astype(np.uint8)
         rgb[..., 1] = (v * green).astype(np.uint8)

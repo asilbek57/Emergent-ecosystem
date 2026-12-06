@@ -9,7 +9,7 @@ class World:
         self.cells = []
         self.food = []
         self.trail = np.zeros((width, height), dtype=np.float32)
-        self.hotspots = [(random.randint(10, width - 10), random.randint(10, height - 10)) for _ in range(4)]
+        self.hotspots = [(random.randint(10, width - 10), random.randint(10, height - 10)) for _ in range(100)]
     def update_trail(self, decay=0.98, spread=0.2):
         neighbors = (np.roll(self.trail, 1, 0) + np.roll(self.trail, -1, 0) +
                     np.roll(self.trail, 1, 1) + np.roll(self.trail, -1, 1)) / 4
@@ -23,7 +23,7 @@ class World:
         for _ in range(num_cells):
             x = random.randint(0, self.width - 1)
             y = random.randint(0, self.height - 1)
-            cell = Cell(x, y, 100)
+            cell = Cell(x, y, 1000)
             self.cells.append(cell)
 
 

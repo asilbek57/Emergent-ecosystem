@@ -1,6 +1,7 @@
 import pygame
 import sys
 
+import cell
 from settings import *
 from world import World
 from rendering import food_drawing, trail_drawing
@@ -36,10 +37,10 @@ def run_game():
         trail_drawing(screen, world.trail)
         world.update_trail()
 
-        food_drawing(screen, world.food, CELL_SIZE)
+        #food_drawing(screen, world.food, CELL_SIZE)
         
-        for cell in world.cells:
-            cell.draw(screen, CELL_SIZE)
+        #for cell in world.cells:
+            #cell.draw(screen, CELL_SIZE)
 
         pygame.display.flip()
         clock.tick(FPS)

@@ -92,10 +92,10 @@ class Cell:
     def update(self):
         if self.is_alive:
             self.age += 1
-            self.energy -= 0.5
+            self.energy -= 0.1
             if self.energy <= 0:
                 self.is_alive = False
-            elif self.age > 1000:
+            elif self.age > 100000:
                 self.is_alive = False
 
     def change_color(self):
