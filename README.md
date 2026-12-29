@@ -39,6 +39,8 @@ FPS	Simulation ticks per second	10
 
 The starting population (300 cells), starting energy (100), reproduction threshold (150), and food energy (50) are set in the code and can be changed there.
 
+AI: I designed and wrote the original simulation (October–December 2026). In late December Claude was used to convert the cells to NumPy arrays and write the tests for faster experiments; reference/ holds an AI-written example that I learned from.
+
 Roadmap
  Energy costs for speed and vision, so traits trade off against each other instead of only growing
  Average gene values logged over time, with a plot
