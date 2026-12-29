@@ -6,6 +6,7 @@ from settings import *
 START_SPEED = 1      # genes of the first generation
 START_VISION = 6
 MAX_PAIRS = 2_000_000   # most cell-food pairs compared at once, keeps memory bounded
+STRIP = 64              # trail columns faded at once, small enough to stay in the CPU cache
 
 class World:
     # one array per property; index i is the same cell in all of them
@@ -19,6 +20,8 @@ class World:
             setattr(self, name, np.zeros(0, dtype))
         self.food = []
         self.trail = np.zeros((width, height), dtype=np.float32)
+        self.next_trail = np.zeros_like(self.trail)       # reused every tick instead of new arrays
+        self.neighbors = np.zeros((min(STRIP, width), height), dtype=np.float32)
         self.hotspots = [(random.randint(10, width - 10), random.randint(10, height - 10)) for _ in range(100)]
         self.rng = np.random.default_rng(random.getrandbits(64))   # random.seed() still controls everything
 
@@ -35,9 +38,28 @@ class World:
         return self.y.astype(np.int64)
 
     def update_trail(self, decay=0.98, spread=0.2):
-        neighbors = (np.roll(self.trail, 1, 0) + np.roll(self.trail, -1, 0) +
-                    np.roll(self.trail, 1, 1) + np.roll(self.trail, -1, 1)) / 4
-        self.trail = (self.trail * (1 - spread) + neighbors * spread) * decay
+        """Each square mixes with its 4 neighbors (edges wrap around), then everything fades."""
+        for start in range(0, self.width, STRIP):
+            stop = min(self.width, start + STRIP)
+            if start > 0 and stop < self.width:
+                block = self.trail[start - 1:stop + 1]      # the strip plus one column on each side
+            else:
+                block = self.trail[np.arange(start - 1, stop + 1) % self.width]
+            here = block[1:-1]
+            # same order of additions as the np.roll version, so results are identical
+            neighbors = self.neighbors[:stop - start]
+            np.add(block[:-2], block[2:], out=neighbors)
+            neighbors[:, 1:] += here[:, :-1]
+            neighbors[:, 0] += here[:, -1]
+            neighbors[:, :-1] += here[:, 1:]
+            neighbors[:, -1] += here[:, 0]
+            neighbors /= 4
+            neighbors *= spread
+            result = self.next_trail[start:stop]
+            np.multiply(here, 1 - spread, out=result)
+            result += neighbors
+            result *= decay
+        self.trail, self.next_trail = self.next_trail, self.trail
 
     # ---- adding and removing cells: always all arrays together ----
 

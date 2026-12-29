@@ -20,6 +20,7 @@ _before = {n: sys.modules.get(n) for n in ("genome", "cell")}
 genome = sys.modules["genome"] = _load("genome")
 cell = sys.modules["cell"] = _load("cell")
 world = _load("world")
+rendering = _load("rendering")
 for _n, _m in _before.items():
     if _m is None:
         del sys.modules[_n]

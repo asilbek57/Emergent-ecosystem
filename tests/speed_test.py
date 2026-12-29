@@ -8,7 +8,7 @@ import numpy as np
 import pygame
 import old_version as old
 import world as new
-from rendering import trail_drawing
+import rendering
 from settings import *
 
 def steady(version, n):
@@ -34,10 +34,11 @@ if __name__ == "__main__":
     for n, ticks in ((500, 40), (5_000, 20), (50_000, 7)):
         for version in ("old", "new"):
             w = steady(version, n)
+            draw = (old.rendering if version == "old" else rendering).trail_drawing
             rows = []
             for _ in range(ticks):
                 marks = [time.perf_counter()]
-                for part in (w.update_all, w.handle_eating, w.update_trail, lambda: trail_drawing(screen, w.trail)):
+                for part in (w.update_all, w.handle_eating, w.update_trail, lambda: draw(screen, w.trail)):
                     part()
                     marks.append(time.perf_counter())
                 rows.append(np.diff(marks) * 1000)
