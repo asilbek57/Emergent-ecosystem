@@ -17,9 +17,8 @@ def run_game():
 
     world.random_population(POPULATION)
     running = True
-    if tick_count % 50 == 0 and world.cells:
-        print(max(c.x for c in world.cells), max(c.y for c in world.cells),
-            min(c.x for c in world.cells), min(c.y for c in world.cells))
+    if tick_count % 50 == 0 and world.count:
+        print(world.x.max(), world.y.max(), world.x.min(), world.y.min())
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
