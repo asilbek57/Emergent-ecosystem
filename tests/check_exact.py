@@ -180,14 +180,14 @@ def births_on_one_square():
         p.tick()
 
 def two_foods_on_one_square():
-    p = Pair(60, 40, [cell(20, 20.5)], [(23, 20), (23, 20)])
+    p = Pair(60, 40, [cell(23.4 - STEP, 20.5)], [(23, 20), (23, 20)])
     p.tick()
     assert p.eaten == 2 and abs(p.new.energy[0] - 199.9) < 1e-9
 
 def two_cells_reach_same_food():
     for order in (1, -1):
         # one comes from the left, one from the right, both arrive in the same tick
-        p = Pair(60, 40, [cell(20.4, 20.5, 0.0), cell(26.4, 20.5, math.pi)][::order], [(23, 20)])
+        p = Pair(60, 40, [cell(23.4 - STEP, 20.5, 0.0), cell(23.4 + STEP, 20.5, math.pi)][::order], [(23, 20)])
         p.tick()
         assert p.shared_food == 1 and p.eaten == 1
         assert abs(p.new.energy[0] - 149.9) < 1e-9 and abs(p.new.energy[1] - 99.9) < 1e-9   # first in the list eats

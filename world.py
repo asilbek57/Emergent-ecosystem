@@ -13,7 +13,8 @@ class World:
     PROPERTIES = {"x": np.float64, "y": np.float64, "angle": np.float64, "kind": np.int64,
                   "energy": np.float64, "age": np.int64, "speed": np.int64, "vision": np.int64}
 
-    def __init__(self, width, height):
+    def __init__(self, width, height, art=False):
+        self.art = art          # art mode: no energy loss, capped trail
         self.width = width
         self.height = height
         for name, dtype in self.PROPERTIES.items():
@@ -83,6 +84,17 @@ class World:
             speed=np.full(num_cells, START_SPEED),
             vision=np.full(num_cells, START_VISION))
 
+    def circle_population(self, num_cells):
+        """Like random_population, but in a disc in the middle, everyone facing the center."""
+        old_count = self.count
+        self.random_population(num_cells)
+        direction = self.rng.uniform(0, 2 * math.pi, num_cells)
+        # the square root spreads cells evenly instead of crowding the middle
+        distance = 0.46 * min(self.width, self.height) * np.sqrt(self.rng.random(num_cells))
+        self.x[old_count:] = self.width / 2 + np.cos(direction) * distance
+        self.y[old_count:] = self.height / 2 + np.sin(direction) * distance
+        self.angle[old_count:] = direction + math.pi
+
     # ---- random numbers, kept apart so a test can supply its own ----
 
     def dice_for_cells(self, n):
@@ -105,7 +117,8 @@ class World:
 
     def grow_older(self):
         self.age += 1
-        self.energy -= 0.1
+        if not self.art:
+            self.energy -= 0.1
         self.keep_cells((self.energy > 0) & (self.age <= 100000))
 
     def steer(self):
@@ -196,6 +209,9 @@ class World:
             age=np.zeros(len(parents)),
             speed=np.maximum(1, self.speed[parents] + speed_change),
             vision=np.maximum(1, self.vision[parents] + vision_change))
+
+    def cap_trail(self):
+        np.minimum(self.trail, TRAIL_CAP, out=self.trail)
 
     def spawn_food(self):
         hx, hy = random.choice(self.hotspots)
