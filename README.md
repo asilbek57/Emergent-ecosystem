@@ -48,9 +48,7 @@ Save a picture of black ink on white paper, cropped to the paper, for example as
 Set INK_MAP = "maps/map1.jpg" and run main.py.
 Check the preview in screenshots/map1_walls.png: black is wall, white is open. If faint lines are missing, raise INK_THRESHOLD; if shadows became walls, lower it.
 
-AI use
-
-Claude Code wrote the ink-map loading and wall code.
+AI wrote the ink-map loading and wall code.
 
 Roadmap
  Energy costs for speed and vision, so traits trade off against each other instead of only growing
