@@ -22,15 +22,15 @@ from settings import *
 
 BEFORE = "8b5419a"
 
-def load_before():
-    """world, rendering and main as they were before art mode, straight from git, with today's settings."""
+def load_before(commit=BEFORE):
+    """world, rendering and main as they were at a commit (by default before art mode), straight from git, with today's settings."""
     names, loaded = ("genome", "cell", "world", "rendering", "main"), {}
     current = {n: sys.modules.get(n) for n in names}
     for n in names:
-        source = subprocess.run(["git", "show", f"{BEFORE}:{n}.py"], cwd=ROOT, capture_output=True, check=True).stdout
+        source = subprocess.run(["git", "show", f"{commit}:{n}.py"], cwd=ROOT, capture_output=True, check=True).stdout
         module = types.ModuleType(n)
         sys.modules[n] = module
-        exec(compile(source, f"{BEFORE}:{n}.py", "exec"), module.__dict__)
+        exec(compile(source, f"{commit}:{n}.py", "exec"), module.__dict__)
         loaded[n] = module
     for n, m in current.items():
         if m is None:

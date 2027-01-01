@@ -10,6 +10,19 @@ def food_drawing(screen, food, cell_size):
 
 STRIP = 32   # trail columns colored at once, small enough to stay in the CPU cache
 
+INK_COLOR = (222, 216, 202)   # soft off-white
+
+def ink_picture(ink, size):
+        """The ink lines as a picture that is see-through everywhere else, to lay over the trail."""
+        surf = pygame.Surface(ink.shape, 0, 32)
+        pixels = pygame.surfarray.pixels2d(surf)
+        pixels[ink] = surf.map_rgb(INK_COLOR)
+        del pixels   #unlocks the surface
+        if ink.shape != tuple(size):
+            surf = pygame.transform.scale(surf, size)
+        surf.set_colorkey((0, 0, 0), pygame.RLEACCEL)
+        return surf
+
 def paint(screen, trail, color_strip):
         """Color the trail strip by strip. color_strip turns scent into pixel values."""
         #one trail square per pixel: color the screen directly, no resizing needed

@@ -39,6 +39,19 @@ FPS	Simulation ticks per second	10
 
 The starting population (300 cells), starting energy (100), reproduction threshold (150), and food energy (50) are set in the code and can be changed there.
 
+Ink maps
+
+INK_MAP in settings.py turns a drawing into walls that cells cannot enter or cross. Empty text ("") is off.
+
+Needs Pillow: pip install pillow
+Save a picture of black ink on white paper, cropped to the paper, for example as maps/map1.jpg (JPG or PNG).
+Set INK_MAP = "maps/map1.jpg" and run main.py.
+Check the preview in screenshots/map1_walls.png: black is wall, white is open. If faint lines are missing, raise INK_THRESHOLD; if shadows became walls, lower it.
+
+AI use
+
+Claude Code wrote the ink-map loading and wall code.
+
 Roadmap
  Energy costs for speed and vision, so traits trade off against each other instead of only growing
  Average gene values logged over time, with a plot

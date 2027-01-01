@@ -21,3 +21,6 @@ ART_START = "random"     # "random", or "circle": a disc of cells facing the cen
 TRAIL_CAP = 3            # strongest scent a square can hold
 ART_COLORS = [(0.0, (0, 0, 0)), (0.35, (60, 14, 70)), (0.75, (255, 130, 50)), (1.0, (255, 243, 170))]   # trail strength (1 = cap) and color
 SCREENSHOT_DIR = "screenshots"   # S key in art mode saves here
+
+INK_MAP = ""              # "" is off; a picture such as "maps/map1.jpg" turns its ink into walls
+INK_THRESHOLD = 0.6       # ink is darker than this share of the paper around it; higher catches fainter lines

@@ -6,7 +6,7 @@ import time
 import cell
 from settings import *
 from world import World
-from rendering import food_drawing, trail_drawing, art_drawing
+from rendering import food_drawing, trail_drawing, art_drawing, ink_picture
 
 def save_screenshot(screen):
     folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), SCREENSHOT_DIR)
@@ -16,13 +16,27 @@ def save_screenshot(screen):
     pygame.image.save(screen, path)
     print("saved", path)
 
+def load_walls():
+    """Reads INK_MAP and saves a preview. Returns the walls, and the ink alone for drawing."""
+    from ink_map import load_ink_map, save_preview      # needs Pillow, so only loaded when used
+    here = os.path.dirname(os.path.abspath(__file__))
+    walls, ink = load_ink_map(os.path.join(here, INK_MAP), GRID_WIDTH, GRID_HEIGHT, INK_THRESHOLD)
+    name = os.path.splitext(os.path.basename(INK_MAP))[0]
+    preview = os.path.join(here, SCREENSHOT_DIR, name + "_walls.png")
+    save_preview(walls, preview)
+    print("walls preview (black is wall):", preview)
+    return walls, ink
+
 def run_game():
     pygame.init()
     if ART_START not in ("random", "circle"):
         raise ValueError('ART_START must be "random" or "circle"')
-    world = World(GRID_WIDTH, GRID_HEIGHT, art=ART_MODE)
+    walls, ink = load_walls() if INK_MAP else (None, None)
+    world = World(GRID_WIDTH, GRID_HEIGHT, art=ART_MODE, walls=walls)
     screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
     pygame.display.set_caption("Emergent Ecosystem")
+
+    ink_layer = ink_picture(ink, screen.get_size()) if INK_MAP else None
 
     tick_count = 0
     clock = pygame.time.Clock()
@@ -59,6 +73,8 @@ def run_game():
             art_drawing(screen, world.trail)
         else:
             trail_drawing(screen, world.trail)
+        if ink_layer:
+            screen.blit(ink_layer, (0, 0))
         world.update_trail()
 
         #food_drawing(screen, world.food, CELL_SIZE)
