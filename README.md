@@ -62,4 +62,4 @@ Inspiration
 Sebastian Lague, Coding Adventure: Ant and Slime Simulations: pheromone trails and agent-based pattern formation
 Brainxyz, Create a Life from a Simple Rule: emergent behavior from simple interaction rules
 
-![Screenshot](ecosystem_purple.png)
+![Cells growing a glowing web around an ink drawing](screenshots/map1_art.png)
