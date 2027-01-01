@@ -9,6 +9,8 @@ anything, yet their trails join into webs like those of slime mold. In my
 first map, some cells started inside the hatching of the mountains and lit
 them from within.
 
+![Cells growing a glowing web around my ink mountains](screenshots/ink_drawn_map_experiment1.png)
+
 
 The starting population (300 cells), starting energy (100), reproduction threshold (150), and food energy (50) are set in the code and can be changed there.
 
